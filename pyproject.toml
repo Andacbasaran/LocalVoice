@@ -1,0 +1,98 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "localvoice"
+version = "1.0.0"
+description = "100% offline, 0 MB VRAM, cross-platform desktop AI text-to-speech reader & audiobook studio powered by Kokoro ONNX, Piper ONNX, and native fallback."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Andac Basaran" }
+]
+keywords = [
+    "tts",
+    "text-to-speech",
+    "audiobook",
+    "kokoro",
+    "piper",
+    "onnx",
+    "offline",
+    "pdf-reader",
+    "epub-reader",
+    "pyqt6",
+    "productivity",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "PyQt6>=6.7.0",
+    "sounddevice>=0.4.6",
+    "numpy>=1.24.0",
+    "scipy>=1.11.0",
+    "onnxruntime>=1.17.0",
+    "pypdf>=4.0.0",
+    "ebooklib>=0.18",
+    "beautifulsoup4>=4.12.0",
+    "lxml>=5.0.0",
+    "certifi>=2024.0.0",
+]
+
+[project.optional-dependencies]
+neural = [
+    "kokoro-onnx>=0.4.0",
+    "piper-tts>=1.2.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+    "pyinstaller>=6.0.0",
+    "pillow>=10.0.0",
+]
+
+[project.urls]
+Homepage = "https://localvoice.andacbasaran.com"
+Repository = "https://github.com/Andacbasaran/LocalVoice"
+Issues = "https://github.com/Andacbasaran/LocalVoice/issues"
+Changelog = "https://github.com/Andacbasaran/LocalVoice/blob/main/CHANGELOG.md"
+
+[project.gui-scripts]
+localvoice = "localvoice.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 110
+exclude = [
+    ".venv",
+    "build",
+    "dist",
+    "models",
+    "release_out",
+    "website",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501", "E402"]
