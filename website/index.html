@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LocalVoice — %100 Çevrimdışı AI Metin Okuma &amp; Sesli Kitap Stüdyosu</title>
+  <meta name="description" content="0 MB VRAM, %100 çevrimdışı, açık kaynaklı PDF/EPUB/Markdown AI okuyucu ve bölüm işaretli M4B/MP3 sesli kitap stüdyosu." />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0A0A0C;
+      --surface: #131317;
+      --border: #24242C;
+      --text: #FAFAFA;
+      --muted: #A1A1AA;
+      --accent: #F97316;
+      --accent-soft: rgba(249, 115, 22, 0.14);
+      --ok: #10B981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+      background: radial-gradient(circle at 50% -10%, rgba(249, 115, 22, 0.16), transparent 55%), var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 0; border-bottom: 1px solid var(--border);
+    }
+    .brand { font-weight: 800; font-size: 1.15rem; display: flex; align-items: center; gap: 10px; }
+    .nav { display: flex; align-items: center; gap: 14px; }
+    .lang-btn {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: 6px 12px; border-radius: 8px; cursor: pointer; font-weight: 600;
+    }
+    .hero { text-align: center; padding: 72px 0 48px; }
+    .pill {
+      display: inline-block; padding: 5px 14px; border-radius: 999px;
+      background: var(--accent-soft); border: 1px solid rgba(249, 115, 22, 0.45);
+      color: #FDBA74; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.4px;
+      margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(2rem, 5vw, 3.3rem); line-height: 1.12; margin-bottom: 18px; font-weight: 800; }
+    .lead { max-width: 700px; margin: 0 auto 30px; color: var(--muted); font-size: 1.08rem; }
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px;
+      border-radius: 10px; font-weight: 700; border: 1px solid var(--border);
+      background: var(--surface); transition: transform .15s ease, border-color .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .btn-primary { background: var(--accent); color: #09090B; border-color: #FB923C; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px; margin: 48px 0 64px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px;
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 8px; color: #FFF7ED; }
+    .card p { color: var(--muted); font-size: 0.92rem; }
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      color: var(--muted); font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">🎙️ LocalVoice</div>
+      <div class="nav">
+        <a href="https://github.com/Andacbasaran/LocalVoice" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://andacbasaran.com" target="_blank" rel="noopener">Local Suite</a>
+        <button class="lang-btn" id="langToggle" type="button">EN</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="pill" data-tr="0 MB VRAM · %100 ÇEVRİMDIŞI · AIR-GAPPED" data-en="0 MB VRAM · 100% OFFLINE · AIR-GAPPED">
+          0 MB VRAM · %100 ÇEVRİMDIŞI · AIR-GAPPED
+        </div>
+        <h1 data-tr="PDF, EPUB ve Makaleleri Yerel AI Sesli Kitaba Dönüştürün" data-en="Turn PDFs, EPUBs &amp; Articles into Offline AI Audiobooks">
+          PDF, EPUB ve Makaleleri Yerel AI Sesli Kitaba Dönüştürün
+        </h1>
+        <p class="lead" data-tr="Abonelik yok, bulut yok, karakter limiti yok. Piper ONNX, Kokoro ONNX ve yerel sistem motorlarıyla bilgisayarınızda gerçek zamanlı dinleyin veya tek tıkla bölüm işaretli M4B / MP3 sesli kitap üretin." data-en="No subscriptions, no cloud uploads, no character limits. Listen locally in real time with Piper ONNX, Kokoro ONNX, or native OS voices — or export chapter-marked M4B / MP3 audiobooks in one click.">
+          Abonelik yok, bulut yok, karakter limiti yok. Piper ONNX, Kokoro ONNX ve yerel sistem motorlarıyla bilgisayarınızda gerçek zamanlı dinleyin veya tek tıkla bölüm işaretli M4B / MP3 sesli kitap üretin.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/Andacbasaran/LocalVoice/releases/latest">⬇️ Windows / macOS / Linux</a>
+          <a class="btn" href="https://github.com/Andacbasaran/LocalVoice" target="_blank" rel="noopener">⭐ GitHub'da İncele</a>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <h3 data-tr="📄 Çoklu Doküman Motoru" data-en="📄 Multi-Format Parser">📄 Çoklu Doküman Motoru</h3>
+          <p data-tr="PDF, EPUB, Markdown, HTML ve TXT dosyalarını sürükle-bırak ile açın; otomatik bölüm algılama ve kırık PDF tireleme onarımı." data-en="Drag and drop PDF, EPUB, Markdown, HTML, and TXT files with automatic chapter detection and PDF hyphenation repair.">
+            PDF, EPUB, Markdown, HTML ve TXT dosyalarını sürükle-bırak ile açın; otomatik bölüm algılama ve kırık PDF tireleme onarımı.
+          </p>
+        </article>
+        <article class="card">
+          <h3 data-tr="🎧 Bölüm İşaretli M4B &amp; MP3" data-en="🎧 Chapter-Marked M4B &amp; MP3">🎧 Bölüm İşaretli M4B &amp; MP3</h3>
+          <p data-tr="Uzun raporları ve e-kitapları Apple Books ve VLC uyumlu FFMETADATA1 bölüm işaretli sesli kitaplara çevirin." data-en="Export long papers and e-books into Apple Books &amp; VLC compatible M4B audiobooks with embedded chapter timestamps.">
+            Uzun raporları ve e-kitapları Apple Books ve VLC uyumlu FFMETADATA1 bölüm işaretli sesli kitaplara çevirin.
+          </p>
+        </article>
+        <article class="card">
+          <h3 data-tr="📚 SQLite FTS5 Kütüphane" data-en="📚 SQLite FTS5 Library">📚 SQLite FTS5 Kütüphane</h3>
+          <p data-tr="Kaldığınız cümleyi otomatik kaydeder; Türkçe karakter duyarsız milisaniye altı arama ile tüm arşivinizi tarar." data-en="Automatically saves your exact sentence position and searches your entire library in sub-millisecond time.">
+            Kaldığınız cümleyi otomatik kaydeder; Türkçe karakter duyarsız milisaniye altı arama ile tüm arşivinizi tarar.
+          </p>
+        </article>
+        <article class="card">
+          <h3 data-tr="🛡️ Katı Air-Gapped Kilit" data-en="🛡️ Strict Air-Gapped Lock">🛡️ Katı Air-Gapped Kilit</h3>
+          <p data-tr="Varsayılan olarak 0 dış HTTP isteği. Tüm ses sentezi, kütüphane ve telaffuz sözlüğü yalnızca kendi diskinizde kalır." data-en="Zero external HTTP calls by default. All speech synthesis, library data, and pronunciation rules stay strictly on your machine.">
+            Varsayılan olarak 0 dış HTTP isteği. Tüm ses sentezi, kütüphane ve telaffuz sözlüğü yalnızca kendi diskinizde kalır.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 Andac Basaran · MIT License</span>
+      <span>LocalVoice v1.0.0 · Studio 2.0</span>
+    </footer>
+  </div>
+
+  <script>
+    let lang = "tr";
+    const btn = document.getElementById("langToggle");
+    btn.addEventListener("click", () => {
+      lang = lang === "tr" ? "en" : "tr";
+      document.documentElement.lang = lang;
+      btn.textContent = lang === "tr" ? "EN" : "TR";
+      document.querySelectorAll("[data-tr]").forEach((el) => {
+        el.textContent = el.getAttribute("data-" + lang);
+      });
+    });
+  </script>
+</body>
+</html>

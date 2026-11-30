@@ -1,17 +1,37 @@
 <div align="center">
 
+<img src="assets/app_icon.png" alt="LocalVoice Logo" width="96" height="96" />
+
 # 🎙️ LocalVoice — %100 Çevrimdışı, 0 MB VRAM AI Metin Okuma & Sesli Kitap Stüdyosu
 
 **🇬🇧 [English README](README.md)** · **🇹🇷 Türkçe (Aktif)** · **[📜 Değişiklik Günlüğü](CHANGELOG.md)**
 
 **Bilgisayarınızdaki PDF, EPUB, Markdown, HTML makaleleri ve panodaki metinleri %100 çevrimdışı, `0 MB VRAM` ile doğal insan sesinde dinleyin veya tek tıkla bölüm işaretli `.m4b` / `.mp3` / `.wav` sesli kitaba dönüştürün — Windows, macOS Apple Silicon ve Linux için Studio 2.0 PyQt6 masaüstü uygulaması.**
 
+[![CI](https://github.com/Andacbasaran/LocalVoice/actions/workflows/ci.yml/badge.svg)](https://github.com/Andacbasaran/LocalVoice/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Andacbasaran/LocalVoice?style=flat-square&color=F97316)](https://github.com/Andacbasaran/LocalVoice/releases/latest)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![PyQt6](https://img.shields.io/badge/Arayüz-Studio_2.0_(PyQt6)-41CD52?style=flat-square&logo=qt&logoColor=white)](https://pypi.org/project/PyQt6/)
 [![VRAM](https://img.shields.io/badge/GPU_/_VRAM-0_MB_(%25100_CPU)-10B981?style=flat-square)](#)
 [![Lisans: MIT](https://img.shields.io/badge/Lisans-MIT-F97316?style=flat-square)](LICENSE)
 
 </div>
+
+---
+
+## 🖥️ Studio 2.0 Arayüzü
+
+<div align="center">
+  <img src="assets/ui_preview.png" alt="LocalVoice Studio 2.0 — Okuyucu Sahnesi" width="880" />
+</div>
+
+<details>
+<summary><b>📸 Sesli Kitap Dışa Aktarma Stüdyosu Önizlemesi</b></summary>
+<br/>
+<div align="center">
+  <img src="assets/ui_preview_audiobook.png" alt="LocalVoice Studio 2.0 — Sesli Kitap Stüdyosu" width="860" />
+</div>
+</details>
 
 ---
 

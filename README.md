@@ -1,17 +1,37 @@
 <div align="center">
 
+<img src="assets/app_icon.png" alt="LocalVoice Logo" width="96" height="96" />
+
 # 🎙️ LocalVoice — 100% Offline, 0 MB VRAM AI Text-to-Speech & Audiobook Studio
 
 **🇬🇧 English (Active)** · **🇹🇷 [Türkçe README](README.tr.md)** · **[📜 Changelog](CHANGELOG.md)**
 
 **Turn PDFs, EPUBs, Markdown, HTML articles, and clipboard text into natural offline speech or chapter-marked `.m4b` / `.mp3` / `.wav` audiobooks — 100% CPU (`0 MB VRAM`), zero subscriptions, strict Air-Gapped privacy mode, SQLite FTS5 library, and Studio 2.0 PyQt6 UI for Windows, macOS Apple Silicon, and Linux.**
 
+[![CI](https://github.com/Andacbasaran/LocalVoice/actions/workflows/ci.yml/badge.svg)](https://github.com/Andacbasaran/LocalVoice/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Andacbasaran/LocalVoice?style=flat-square&color=F97316)](https://github.com/Andacbasaran/LocalVoice/releases/latest)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![PyQt6](https://img.shields.io/badge/UI-Studio_2.0_(PyQt6)-41CD52?style=flat-square&logo=qt&logoColor=white)](https://pypi.org/project/PyQt6/)
 [![VRAM](https://img.shields.io/badge/GPU_/_VRAM-0_MB_(100%25_CPU)-10B981?style=flat-square)](#)
 [![License: MIT](https://img.shields.io/badge/License-MIT-F97316?style=flat-square)](LICENSE)
 
 </div>
+
+---
+
+## 🖥️ Studio 2.0 Interface
+
+<div align="center">
+  <img src="assets/ui_preview.png" alt="LocalVoice Studio 2.0 — Reader Stage" width="880" />
+</div>
+
+<details>
+<summary><b>📸 Audiobook Export Studio Preview</b></summary>
+<br/>
+<div align="center">
+  <img src="assets/ui_preview_audiobook.png" alt="LocalVoice Studio 2.0 — Audiobook Exporter" width="860" />
+</div>
+</details>
 
 ---
 
