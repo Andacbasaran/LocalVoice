@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import datetime
+import json
+import tempfile
 import threading
 from pathlib import Path
 
 import numpy as np
-from PyQt6.QtCore import Qt, QThread, pyqtSignal
+from PyQt6.QtCore import Qt, QThread, QTimer, pyqtSignal
 from PyQt6.QtGui import QAction, QDragEnterEvent, QDropEvent, QFont, QKeySequence, QShortcut
 from PyQt6.QtWidgets import (
     QApplication,
@@ -41,6 +43,7 @@ from PyQt6.QtWidgets import (
 from localvoice import __app_name__, __version__
 from localvoice.audio_player import PlaybackController
 from localvoice.audiobook_exporter import export_audiobook
+from localvoice.autostart import is_autostart_enabled, set_autostart
 from localvoice.config import AppConfig, get_exports_dir
 from localvoice.document_parser import (
     ParsedDocument,
@@ -55,6 +58,12 @@ from localvoice.text_processor import estimate_duration_seconds, format_duration
 from localvoice.tts_engine import TTSEngine
 from localvoice.ui.styles import build_studio_stylesheet
 from localvoice.ui.widgets import SpectrumWidget, build_app_icon
+from localvoice.updater import (
+    UpdateCheckerThread,
+    UpdateDownloadThread,
+    UpdateInfo,
+    apply_downloaded_update,
+)
 from localvoice.voice_catalog import VoiceProfile, download_voice_model, list_all_voices
 
 
@@ -131,15 +140,28 @@ class StudioWindow(QMainWindow):
     sig_level_update = pyqtSignal(float, object)
     sig_player_error = pyqtSignal(str)
 
-    def __init__(self, load_demo: bool = False) -> None:
+    def __init__(
+        self,
+        load_demo: bool = False,
+        config: AppConfig | None = None,
+        engine: TTSEngine | None = None,
+        library: LibraryStore | None = None,
+    ) -> None:
         super().__init__()
-        self.config = AppConfig.load()
-        self.engine = TTSEngine()
-        self.library = LibraryStore()
+        self.config = config or AppConfig.load()
+        self.engine = engine or TTSEngine()
+        self.library = library or LibraryStore()
         self.active_doc: ParsedDocument | None = None
         self.active_doc_id: int | None = None
         self.export_worker: ExportWorker | None = None
         self.download_worker: DownloadVoiceWorker | None = None
+        self.update_checker: UpdateCheckerThread | None = None
+        self.update_downloader: UpdateDownloadThread | None = None
+        self._latest_update_info: UpdateInfo | None = None
+        self._sleep_remaining_sec: int = 0
+        self._sleep_timer = QTimer(self)
+        self._sleep_timer.setInterval(1000)
+        self._sleep_timer.timeout.connect(self._on_sleep_tick)
         self._export_dir = get_exports_dir()
 
         self.player = PlaybackController(
@@ -415,6 +437,15 @@ class StudioWindow(QMainWindow):
         self.speed_slider.valueChanged.connect(self._on_speed_changed)
         ctrl.addWidget(self.speed_slider)
 
+        self.cmb_sleep = QComboBox()
+        self.cmb_sleep.setToolTip(self._tr("lbl_sleep_timer"))
+        self.cmb_sleep.setFixedWidth(88)
+        self.cmb_sleep.addItem("🌙 " + self._tr("sleep_off"), 0)
+        for mins in (15, 30, 45, 60):
+            self.cmb_sleep.addItem(f"🌙 {mins}m", mins)
+        self.cmb_sleep.currentIndexChanged.connect(self._on_sleep_timer_changed)
+        ctrl.addWidget(self.cmb_sleep)
+
         bl.addLayout(ctrl)
         layout.addWidget(bar)
         return page
@@ -505,6 +536,10 @@ class StudioWindow(QMainWindow):
         self.txt_library_search.setMinimumWidth(320)
         self.txt_library_search.textChanged.connect(lambda: self._refresh_library())
         top.addWidget(self.txt_library_search)
+
+        btn_export_lib = QPushButton("📦  " + self._tr("btn_export_library"))
+        btn_export_lib.clicked.connect(self._export_library_json)
+        top.addWidget(btn_export_lib)
 
         btn_del = QPushButton("🗑️  " + self._tr("btn_delete"))
         btn_del.clicked.connect(self._delete_selected_library_entry)
@@ -688,6 +723,10 @@ class StudioWindow(QMainWindow):
         self.chk_tray.setChecked(self.config.minimize_to_tray)
         pl.addWidget(self.chk_tray)
 
+        self.chk_autostart = QCheckBox(self._tr("lbl_autostart_desc"))
+        self.chk_autostart.setChecked(self.config.launch_at_login or is_autostart_enabled())
+        pl.addWidget(self.chk_autostart)
+
         self.chk_autoscroll = QCheckBox(self._tr("lbl_autoscroll_desc"))
         self.chk_autoscroll.setChecked(self.config.auto_scroll_reader)
         pl.addWidget(self.chk_autoscroll)
@@ -699,6 +738,39 @@ class StudioWindow(QMainWindow):
         pl.addWidget(btn_save)
 
         layout.addWidget(panel)
+
+        # Software Updates card (GitHub Releases + SHA-256)
+        upd_panel = QFrame()
+        upd_panel.setObjectName("studioPanel")
+        ul = QVBoxLayout(upd_panel)
+        ul.setContentsMargins(16, 14, 16, 14)
+        ul.setSpacing(8)
+        lbl_upd_title = QLabel("🔄  " + self._tr("lbl_updates_title"))
+        lbl_upd_title.setStyleSheet("font-weight: 700;")
+        ul.addWidget(lbl_upd_title)
+
+        upd_row = QHBoxLayout()
+        self.btn_check_updates = QPushButton("🔍  " + self._tr("btn_check_updates"))
+        self.btn_check_updates.clicked.connect(self._check_for_updates)
+        upd_row.addWidget(self.btn_check_updates)
+
+        self.btn_install_update = QPushButton("⬇️  " + self._tr("btn_install_update"))
+        self.btn_install_update.setObjectName("PrimaryCTA")
+        self.btn_install_update.setVisible(False)
+        self.btn_install_update.clicked.connect(self._download_and_install_update)
+        upd_row.addWidget(self.btn_install_update)
+
+        self.lbl_update_status = QLabel(f"v{__version__}")
+        self.lbl_update_status.setObjectName("MutedLabel")
+        upd_row.addWidget(self.lbl_update_status, 1)
+        ul.addLayout(upd_row)
+
+        self.update_progress = QProgressBar()
+        self.update_progress.setRange(0, 100)
+        self.update_progress.setValue(0)
+        self.update_progress.setVisible(False)
+        ul.addWidget(self.update_progress)
+        layout.addWidget(upd_panel)
 
         # Hardware telemetry card
         hw_panel = QFrame()
@@ -1148,10 +1220,123 @@ class StudioWindow(QMainWindow):
         self.config.reader_font_size = self.spn_font.value()
         self.config.air_gapped = self.chk_airgap.isChecked()
         self.config.minimize_to_tray = self.chk_tray.isChecked()
+        self.config.launch_at_login = self.chk_autostart.isChecked()
         self.config.auto_scroll_reader = self.chk_autoscroll.isChecked()
         self.config.save()
+        set_autostart(self.config.launch_at_login)
         self._apply_reader_font()
         self.badge_airgap.setVisible(self.config.air_gapped)
+
+    # ------------------------------------------------------------------ Sleep Timer
+    def _on_sleep_timer_changed(self, _idx: int) -> None:
+        mins = int(self.cmb_sleep.currentData() or 0)
+        self.config.sleep_timer_minutes = mins
+        if mins <= 0:
+            self._sleep_timer.stop()
+            self._sleep_remaining_sec = 0
+            return
+        self._sleep_remaining_sec = mins * 60
+        self._sleep_timer.start()
+
+    def _on_sleep_tick(self) -> None:
+        if self._sleep_remaining_sec <= 0:
+            self._sleep_timer.stop()
+            return
+        self._sleep_remaining_sec -= 1
+        if self._sleep_remaining_sec <= 0:
+            self._sleep_timer.stop()
+            self.player.pause()
+            self.cmb_sleep.setCurrentIndex(0)
+            self.lbl_doc_meta.setText("🌙 " + self._tr("msg_sleep_paused"))
+
+    # ------------------------------------------------------------------ Library Export
+    def _export_library_json(self) -> None:
+        entries = self.library.list_entries(limit=500)
+        default_path = self._export_dir / "localvoice_library.json"
+        out_str, _ = QFileDialog.getSaveFileName(
+            self,
+            self._tr("btn_export_library"),
+            str(default_path),
+            "JSON (*.json)",
+        )
+        if not out_str:
+            return
+        payload = [
+            {
+                "doc_id": e.doc_id,
+                "title": e.title,
+                "source_type": e.source_type,
+                "source_path": e.source_path,
+                "word_count": e.word_count,
+                "sentence_count": e.sentence_count,
+                "current_sentence": e.current_sentence,
+                "progress_pct": e.progress_pct,
+                "updated_at": e.updated_at,
+            }
+            for e in entries
+        ]
+        Path(out_str).write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+        QMessageBox.information(self, __app_name__, self._tr("msg_library_exported", path=out_str))
+
+    # ------------------------------------------------------------------ Auto-Updater
+    def _check_for_updates(self) -> None:
+        if self.config.air_gapped:
+            self.lbl_update_status.setText(self._tr("msg_update_airgap"))
+            QMessageBox.information(self, __app_name__, self._tr("msg_update_airgap"))
+            return
+        if UpdateCheckerThread is None:
+            return
+        self.btn_check_updates.setEnabled(False)
+        self.btn_install_update.setVisible(False)
+        self.lbl_update_status.setText(self._tr("msg_update_checking"))
+        self.update_checker = UpdateCheckerThread(current_version=__version__, parent=self)
+        self.update_checker.update_checked.connect(self._on_update_checked)
+        self.update_checker.start()
+
+    def _on_update_checked(self, info: object) -> None:
+        self.btn_check_updates.setEnabled(True)
+        if not isinstance(info, UpdateInfo):
+            return
+        self._latest_update_info = info
+        if info.error:
+            self.lbl_update_status.setText(self._tr("msg_update_err", err=info.error))
+            return
+        if info.is_update_available:
+            self.lbl_update_status.setText(
+                self._tr("msg_update_avail", latest=info.latest_version, current=info.current_version)
+            )
+            self.btn_install_update.setVisible(info.has_direct_installer)
+        else:
+            self.lbl_update_status.setText(self._tr("msg_update_latest", version=info.current_version))
+
+    def _download_and_install_update(self) -> None:
+        if not self._latest_update_info or UpdateDownloadThread is None:
+            return
+        self.btn_install_update.setEnabled(False)
+        self.btn_check_updates.setEnabled(False)
+        self.update_progress.setVisible(True)
+        self.update_progress.setValue(0)
+        dest_dir = str(Path(tempfile.gettempdir()) / "localvoice_updates")
+        self.update_downloader = UpdateDownloadThread(self._latest_update_info, dest_dir, parent=self)
+        self.update_downloader.progress_changed.connect(self._on_update_dl_progress)
+        self.update_downloader.status_changed.connect(self.lbl_update_status.setText)
+        self.update_downloader.download_finished.connect(self._on_update_dl_finished)
+        self.update_downloader.start()
+
+    def _on_update_dl_progress(self, dl: int, total: int) -> None:
+        if total > 0:
+            self.update_progress.setValue(min(100, int(round((dl / total) * 100))))
+
+    def _on_update_dl_finished(self, path: str, err: str) -> None:
+        self.btn_install_update.setEnabled(True)
+        self.btn_check_updates.setEnabled(True)
+        if err or not path:
+            self.lbl_update_status.setText(self._tr("msg_update_err", err=err or "Unknown"))
+            return
+        should_exit, msg = apply_downloaded_update(path)
+        self.lbl_update_status.setText(msg)
+        if should_exit:
+            self._force_quit()
 
     def _refresh_hardware_info(self) -> None:
         hw = get_hardware_info()

@@ -68,8 +68,10 @@ class AppConfig:
     export_format: str = "mp3"  # mp3 | m4b | wav
     export_bitrate: str = "128k"
     minimize_to_tray: bool = True
+    launch_at_login: bool = False
     auto_scroll_reader: bool = True
     reader_font_size: int = 12
+    sleep_timer_minutes: int = 0
     pronunciation_rules: dict[str, str] = field(
         default_factory=lambda: dict(DEFAULT_PRONUNCIATION_RULES)
     )
@@ -79,6 +81,7 @@ class AppConfig:
         self.sentence_pause_ms = max(0, min(2000, int(self.sentence_pause_ms)))
         self.paragraph_pause_ms = max(0, min(3000, int(self.paragraph_pause_ms)))
         self.reader_font_size = max(9, min(24, int(self.reader_font_size)))
+        self.sleep_timer_minutes = max(0, min(180, int(self.sleep_timer_minutes)))
         if self.ui_language not in ("tr", "en"):
             self.ui_language = "tr"
         if self.engine not in ("auto", "kokoro", "piper", "system"):

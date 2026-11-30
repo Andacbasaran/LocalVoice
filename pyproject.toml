@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "localvoice"
-version = "1.0.0"
+version = "1.1.0"
 description = "100% offline, 0 MB VRAM, cross-platform desktop AI text-to-speech reader & audiobook studio powered by Kokoro ONNX, Piper ONNX, and native fallback."
 readme = "README.md"
 license = { file = "LICENSE" }

@@ -1,0 +1,36 @@
+name: Bug Report
+description: Report a crash, audio playback glitch, or audiobook export issue in LocalVoice.
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - Windows 11 (x64)
+        - Windows 10 (x64)
+        - macOS Apple Silicon (M1/M2/M3/M4)
+        - macOS Intel (x86_64)
+        - Linux (Ubuntu / Debian / Arch / Fedora)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: LocalVoice Version
+      placeholder: "v1.0.0"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: Tell us how to reproduce the issue (document format, TTS voice, export format).
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs Actual Behavior
+    validations:
+      required: true

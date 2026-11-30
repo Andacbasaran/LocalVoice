@@ -1,0 +1,17 @@
+name: Hardware / Voice Compatibility Report
+description: Share your test results for a specific OS, CPU, audio device, or ONNX voice model.
+labels: ["packaging"]
+body:
+  - type: input
+    id: hardware
+    attributes:
+      label: OS, CPU & Audio Output Device
+      placeholder: "macOS 15.2 · Apple M3 · AirPods Pro"
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Compatibility Notes
+    validations:
+      required: true

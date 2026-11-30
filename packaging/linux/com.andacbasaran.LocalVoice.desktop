@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=LocalVoice
+GenericName=Offline AI Text-to-Speech & Audiobook Studio
+Comment=100% offline, 0 MB VRAM desktop AI TTS reader & audiobook creator
+Exec=LocalVoice %F
+Icon=localvoice
+Terminal=false
+Categories=AudioVideo;Audio;Utility;Office;
+Keywords=tts;text-to-speech;audiobook;kokoro;piper;onnx;pdf;epub;offline;
+StartupWMClass=LocalVoice
+MimeType=application/pdf;application/epub+zip;text/plain;text/markdown;text/html;

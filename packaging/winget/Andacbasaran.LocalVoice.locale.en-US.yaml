@@ -1,0 +1,28 @@
+PackageIdentifier: Andacbasaran.LocalVoice
+PackageVersion: 1.1.0
+PackageLocale: en-US
+Publisher: Andac Basaran
+PublisherUrl: https://andacbasaran.com
+PublisherSupportUrl: https://github.com/Andacbasaran/LocalVoice/issues
+Author: Andac Basaran
+PackageName: LocalVoice
+PackageUrl: https://localvoice.andacbasaran.com
+License: MIT
+LicenseUrl: https://github.com/Andacbasaran/LocalVoice/blob/main/LICENSE
+ShortDescription: 100% offline, 0 MB VRAM desktop AI text-to-speech reader & audiobook studio.
+Description: >-
+  LocalVoice turns PDFs, EPUBs, Markdown, HTML articles, and clipboard text into natural
+  offline speech or chapter-marked .m4b / .mp3 / .wav audiobooks on CPU (0 MB VRAM) with
+  Kokoro ONNX, Piper ONNX, native OS fallback, strict Air-Gapped mode, and an SQLite FTS5 library.
+Tags:
+  - tts
+  - text-to-speech
+  - audiobook
+  - onnx
+  - offline
+  - pdf
+  - epub
+  - productivity
+ReleaseNotesUrl: https://github.com/Andacbasaran/LocalVoice/releases/tag/v1.0.0
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

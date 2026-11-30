@@ -27,8 +27,8 @@ def test_air_gapped_blocks_voice_download(tmp_path: Path):
         download_voice_model(NEURAL_VOICE_CATALOG[0], air_gapped=True, models_dir=tmp_path)
 
 
-def test_real_tts_engine_produces_pcm():
-    engine = TTSEngine()
+def test_real_tts_engine_produces_pcm(tmp_path: Path):
+    engine = TTSEngine(models_dir=tmp_path)
     samples, sr = engine.synthesize("Hello LocalVoice.", voice_id="auto", speed=1.0, preferred_lang="en")
     assert isinstance(samples, np.ndarray)
     assert samples.dtype == np.float32
@@ -39,7 +39,7 @@ def test_real_tts_engine_produces_pcm():
 def test_export_wav_and_m4b(tmp_path: Path):
     doc = parse_markdown("# Test Book\n\n## Chapter 1\n\nHello world.\n\n## Chapter 2\n\nGoodbye world.")
     cfg = AppConfig()
-    engine = _MockTTSEngine()
+    engine = _MockTTSEngine(models_dir=tmp_path)
 
     wav_out = export_audiobook(doc, engine, cfg, tmp_path / "book.wav", export_format="wav")
     assert wav_out.exists()

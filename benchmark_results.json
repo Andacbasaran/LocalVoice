@@ -1,0 +1,13 @@
+{
+  "os_name": "Darwin 27.0.0",
+  "arch": "arm64",
+  "cpu_count": 10,
+  "has_onnxruntime": true,
+  "has_ffmpeg": true,
+  "doc_parse_ms": 0.464,
+  "pronunciation_ms": 0.0094,
+  "pronunciation_us": 9.4,
+  "fts_search_1200_ms": 1.645,
+  "wav_export_ms": 1.64,
+  "vram_usage_mb": 0
+}

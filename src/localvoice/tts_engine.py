@@ -185,7 +185,10 @@ class TTSEngine:
                 cmd.extend(["-v", voice_name])
             cmd.append(text)
             subprocess.run(cmd, check=True, capture_output=True, timeout=30)
-            return _read_wav_as_float32(wav_path)
+            samples, sr = _read_wav_as_float32(wav_path)
+            if samples.size == 0:
+                return np.zeros(8000, dtype=np.float32), 22050
+            return samples, sr
         finally:
             wav_path.unlink(missing_ok=True)
 

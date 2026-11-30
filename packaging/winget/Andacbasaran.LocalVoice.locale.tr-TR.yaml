@@ -1,0 +1,25 @@
+PackageIdentifier: Andacbasaran.LocalVoice
+PackageVersion: 1.1.0
+PackageLocale: tr-TR
+Publisher: Andac Basaran
+PublisherUrl: https://andacbasaran.com
+PublisherSupportUrl: https://github.com/Andacbasaran/LocalVoice/issues
+Author: Andac Basaran
+PackageName: LocalVoice
+PackageUrl: https://localvoice.andacbasaran.com
+License: MIT
+LicenseUrl: https://github.com/Andacbasaran/LocalVoice/blob/main/LICENSE
+ShortDescription: %100 çevrimdışı, 0 MB VRAM masaüstü yapay zeka sesli okuma ve sesli kitap stüdyosu.
+Description: >-
+  LocalVoice; PDF, EPUB, Markdown, HTML ve pano metinlerini 0 MB VRAM ile tamamen CPU üzerinde
+  doğal sese veya bölüm işaretli .m4b / .mp3 / .wav sesli kitaplara dönüştürür. Kokoro ONNX,
+  Piper ONNX, yerleşik sistem sesleri, Air-Gapped gizlilik modu ve SQLite FTS5 kütüphanesi içerir.
+Tags:
+  - tts
+  - sesli-okuma
+  - sesli-kitap
+  - cevrimdisi
+  - yapay-zeka
+ReleaseNotesUrl: https://github.com/Andacbasaran/LocalVoice/releases/tag/v1.0.0
+ManifestType: locale
+ManifestVersion: 1.6.0

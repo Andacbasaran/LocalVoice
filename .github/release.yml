@@ -1,0 +1,18 @@
+changelog:
+  categories:
+    - title: Features
+      labels:
+        - enhancement
+        - feature
+    - title: Bug Fixes
+      labels:
+        - bug
+    - title: Packaging & Platforms
+      labels:
+        - packaging
+        - macos
+        - windows
+        - linux
+    - title: Other Changes
+      labels:
+        - "*"
