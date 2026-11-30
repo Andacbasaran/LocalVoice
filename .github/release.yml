@@ -1,18 +1,33 @@
 changelog:
+  exclude:
+    labels:
+      - ignore-for-release
+    authors:
+      - dependabot
   categories:
-    - title: Features
+    - title: Security & Hardening
+      labels:
+        - security
+        - hardening
+    - title: Bug Fixes & Stability
+      labels:
+        - bug
+        - fix
+        - stability
+    - title: New Features
       labels:
         - enhancement
         - feature
-    - title: Bug Fixes
+    - title: UI, Localization & Documentation
       labels:
-        - bug
-    - title: Packaging & Platforms
+        - ui
+        - i18n
+        - documentation
+    - title: Packaging, CI & Compatibility
       labels:
         - packaging
-        - macos
-        - windows
-        - linux
+        - ci
+        - compatibility
     - title: Other Changes
       labels:
         - "*"

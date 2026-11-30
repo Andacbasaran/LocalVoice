@@ -2,6 +2,16 @@
 
 All notable changes to **LocalVoice** are documented in this file.
 
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+Routine bug fixes, hardening, UI polish, and documentation updates are batched into **patch** releases (`x.y.Z`, e.g., `1.1.1`, `1.1.2`); minor (`x.Y.0`) bumps are reserved for substantial new features.
+
+## [Unreleased]
+
+> **Next planned release:** `1.1.1` (Patch — Maintenance & Release Discipline)
+
+### Changed
+- **Release & Versioning Discipline:** Standardized Keep a Changelog `[Unreleased]` tracking and patch-first SemVer release guidelines (`CONTRIBUTING.md`, `.github/release.yml`).
+
 ## [1.1.0] - 2026-11-30
 
 ### Added
@@ -24,3 +34,5 @@ All notable changes to **LocalVoice** are documented in this file.
   - macOS Apple Silicon signed `.app` + `.dmg` (`LocalVoice-v1.0.0-macOS-arm64.dmg`) + Homebrew Cask.
   - Linux x86_64 `.tar.gz` + AppDir / AppImage build pipeline.
 - **Deterministic Benchmark Suite & Visual Assets:** `scripts/benchmark.py` generating `benchmark_results.json`, `assets/benchmark_chart.png`, `assets/app_icon.{png,ico,icns}`, and 3 Studio 2.0 UI screenshots.
+
+[Unreleased]: https://github.com/Andacbasaran/LocalVoice/compare/v1.1.0...HEAD
